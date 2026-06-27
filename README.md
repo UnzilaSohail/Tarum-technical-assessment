@@ -111,7 +111,7 @@ Tested at 320px, 375px, 768px, 1024px, and 1440px viewports.
 - **CSS Modules + Tailwind:** Tailwind handles base imports; CSS Modules keep component styles scoped and maintainable per assessment requirements.
 - **CSS custom properties:** Light/dark themes share one token system for consistent colors and easy toggling.
 - **Client/server split:** Page shell is server-rendered; interactive panels use client components only where state is needed.
-- **Grid layout:** Results mirror the mockup — 4 images on row 1, prompt card + 3 images on row 2.
+- **Grid layout:** Results mirror the mockup — 4 images on row 1, prompt card + 4 images on row 2.
 
 ## License
 
