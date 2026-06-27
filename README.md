@@ -1,36 +1,118 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Fomi — AI Content Generation Web Page
+
+Frontend technical assessment implementation for **Tarum** ([Fomi.art](https://fomi.art)) — a responsive AI image and video generation interface built with Next.js.
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **Language:** JavaScript
+- **Styling:** Tailwind CSS v4 + CSS Modules
+- **Icons:** Lucide React
+- **Images:** `next/image` with remote optimization
+
+## Features
+
+- Pixel-accurate layout matching the provided design mockup
+- Fully responsive layout (320px → large desktop)
+- Reusable component architecture
+- Dummy REST API for generated content and history
+- Dark mode toggle with persisted preference
+- Smooth transitions (accordions, hover states, loading skeletons)
+- Accessibility basics (semantic HTML, ARIA labels, focus states, alt text)
+
+## Project Structure
+
+```
+fomi/
+├── app/
+│   ├── api/
+│   │   ├── generate/route.js   # POST — returns dummy images/videos
+│   │   └── history/route.js    # GET — returns history thumbnails
+│   ├── globals.css               # Design tokens & theme variables
+│   ├── layout.js
+│   └── page.js
+├── components/
+│   ├── ControlPanel/             # Prompt input, settings, accordions
+│   ├── GeneratePage/             # Main page layout orchestrator
+│   ├── HistoryBar/               # Horizontal scrollable history
+│   ├── Navbar/                   # Top navigation & theme toggle
+│   ├── ResultsGrid/              # Generated content grid
+│   ├── ThemeProvider.js          # Dark/light mode context
+│   └── ui/                       # Button, Dropdown, TabToggle, Accordion
+└── lib/
+    └── constants.js              # Sample data & config
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm
+
+### Installation
+
+```bash
+git clone <your-repo-url>
+cd fomi
+npm install
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+### Production Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## API Endpoints
 
-To learn more about Next.js, take a look at the following resources:
+### `GET /api/history`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Returns scrollable history thumbnails.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### `POST /api/generate`
 
-## Deploy on Vercel
+Request body:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```json
+{
+  "prompt": "Your prompt text",
+  "type": "image",
+  "count": 4,
+  "aspectRatio": "1:1",
+  "model": "Flux Pro"
+}
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set `"type": "video"` to receive sample video results.
+
+## Responsiveness
+
+| Breakpoint | Layout |
+|------------|--------|
+| Mobile (320px+) | Single-column grid, stacked sidebar, touch-scroll history |
+| Tablet (480px+) | 2-column results grid |
+| Desktop (1024px+) | Sidebar + 4-column grid, sticky control panel |
+| Large (1280px+) | Expanded spacing and sidebar width |
+
+Tested at 320px, 375px, 768px, 1024px, and 1440px viewports.
+
+## Design Decisions
+
+- **CSS Modules + Tailwind:** Tailwind handles base imports; CSS Modules keep component styles scoped and maintainable per assessment requirements.
+- **CSS custom properties:** Light/dark themes share one token system for consistent colors and easy toggling.
+- **Client/server split:** Page shell is server-rendered; interactive panels use client components only where state is needed.
+- **Grid layout:** Results mirror the mockup — 4 images on row 1, prompt card + 3 images on row 2.
+
+## License
+
+Built as a technical assessment submission for Tarum.

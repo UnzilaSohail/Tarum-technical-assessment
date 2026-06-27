@@ -1,0 +1,67 @@
+.page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  overflow-x: hidden;
+  padding-top: 14rem;
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding-top: 9.5rem;
+  }
+}
+
+.main {
+  max-width: 1550px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, #faf9f8 0%, #ffffff 60%, #ffffff 100%);
+}
+
+.generate {
+  background: linear-gradient(90deg, #faf9f8 0%, #ffffff 60%, #ffffff 100%);
+}
+
+:global([data-theme="dark"]) .generate {
+  background: #1a1917;
+}
+
+/* Dark mode gradient */
+:global([data-theme="dark"]) .main {
+  background: #1a1917;
+}
+
+@media (min-width: 768px) {
+  .main {
+    padding: 1.25rem 1.5rem 2rem;
+  }
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.5rem;
+  }
+
+  .layout > :first-child {
+    flex: 0 0 340px;
+    max-width: 380px;
+  }
+
+  .layout > :last-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout > :first-child {
+    flex: 0 0 360px;
+  }
+}

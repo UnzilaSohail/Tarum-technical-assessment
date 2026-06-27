@@ -1,0 +1,266 @@
+.resultsArea {
+  display: grid;
+  border-radius: 1.05rem;
+  padding: 0.75rem;
+  margin: auto auto;
+  max-width: 1700px;
+  grid-template-columns: 1fr;
+  gap: 0.15rem;
+  width: 100%;
+  scrollbar-gutter: stable;
+  transition: background 0.25s ease;
+}
+
+:global([data-theme="dark"]) .resultsArea {
+  background: #1a1917;
+}
+
+@media (min-width: 1024px) {
+  .resultsArea {
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* ── Media grid ────────────────────────────────────────────────────────── */
+.mediaGrid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .mediaGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .mediaGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.gridLoading {
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+/* ── Cards ─────────────────────────────────────────────────────────────── */
+.imageCard,
+.videoCard,
+.skeleton {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  background: #f0ede8;
+  aspect-ratio:  4 / 6;
+  min-height: 14rem;
+  min-width: 0;
+  transition: background 0.25s ease;
+}
+
+:global([data-theme="dark"]) .imageCard,
+:global([data-theme="dark"]) .videoCard {
+  background: #2a2826;
+}
+
+/* ── Skeleton loaders ──────────────────────────────────────────────────── */
+.skeletonChat {
+  width: 100%;
+  min-height: 18rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 146, 122, 0.08) 25%,
+    rgba(232, 146, 122, 0.16) 50%,
+    rgba(232, 146, 122, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+:global([data-theme="dark"]) .skeletonChat {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 146, 122, 0.06) 25%,
+    rgba(232, 146, 122, 0.13) 50%,
+    rgba(232, 146, 122, 0.06) 75%
+  );
+  background-size: 200% 100%;
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 195, 188, 0.35) 25%,
+    rgba(200, 195, 188, 0.55) 50%,
+    rgba(200, 195, 188, 0.35) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+:global([data-theme="dark"]) .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(60, 56, 52, 0.8) 25%,
+    rgba(75, 70, 65, 0.9) 50%,
+    rgba(60, 56, 52, 0.8) 75%
+  );
+  background-size: 200% 100%;
+}
+
+/* ── Chat panel ────────────────────────────────────────────────────────── */
+.chatContainer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  aspect-ratio: auto;
+  min-height: 18rem;
+  overflow: hidden;
+  padding: 1.6rem;
+  border-radius: 1.75rem;
+  background: transparent;
+  transition: background 0.25s ease;
+}
+
+:global([data-theme="dark"]) .chatContainer {
+  background: transparent;
+}
+
+.chatHeader {
+  display: none;
+}
+
+.chatLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2d2a26;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  transition: color 0.25s ease;
+}
+
+:global([data-theme="dark"]) .chatLabel {
+  color: #c8bfb5;
+}
+
+.chatBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* User bubble */
+.chatBubble {
+  align-self: flex-start;
+  width: calc(100% - 1.5rem);
+  max-width: calc(100% - 1.5rem);
+  margin-right: auto;
+  background: linear-gradient(180deg, #fff4ed 0%, #fff1e8 100%);
+  border: 1px solid rgba(232, 146, 122, 0.24);
+  border-radius: 1.8rem 1.8rem 1.8rem 0.15rem;
+  padding: 1.25rem 1.35rem;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+:global([data-theme="dark"]) .chatBubble {
+  background: linear-gradient(180deg, #2e2319 0%, #291e15 100%);
+  border-color: rgba(232, 146, 122, 0.2);
+}
+
+.chatText {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.9;
+  color: #4f3b2f;
+  letter-spacing: 0.01em;
+  transition: color 0.25s ease;
+}
+
+:global([data-theme="dark"]) .chatText {
+  color: #d4a98a;
+}
+
+/* AI reply bubble */
+.chatResponse {
+  align-self: flex-end;
+  width: calc(100% - 1.5rem);
+  max-width: calc(100% - 1.5rem);
+  margin-left: auto;
+  background: #f6f5f4;
+  border: 1px solid rgba(232, 146, 122, 0.12);
+  border-radius: 1.8rem 1.8rem 0.05rem 1.8rem;
+  padding: 1.15rem 1.25rem;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+:global([data-theme="dark"]) .chatResponse {
+  background: #252320;
+  border-color: rgba(232, 146, 122, 0.1);
+}
+
+.chatResponseText {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.85;
+  color: #5f5852;
+  transition: color 0.25s ease;
+}
+
+:global([data-theme="dark"]) .chatResponseText {
+  color: #9a9088;
+}
+
+/* ── Model badge ───────────────────────────────────────────────────────── */
+.modelBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #2d2a26;
+  background: #ffffff;
+  border: 1px solid rgba(232, 146, 122, 0.22);
+  border-radius: 999px;
+  width: fit-content;
+  margin-top: 1rem;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+:global([data-theme="dark"]) .modelBadge {
+  color: #c8bfb5;
+  background: #242220;
+  border-color: rgba(232, 146, 122, 0.2);
+}
+
+.modelWrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ── Responsive overrides ──────────────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .chatContainer {
+    grid-row: span 2;
+    min-height: 20rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .chatContainer {
+    max-width: 100%;
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+/* ── Shimmer animation ─────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
